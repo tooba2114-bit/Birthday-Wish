@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday, Apa</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="confetti-container"></div>
+
+  <main class="app">
+    <!-- Slide 1: Envelope -->
+    <section class="card active" id="step-1">
+      <div class="envelope" onclick="goToStep(2)">💌</div>
+      <h1>A Little Surprise For You</h1>
+      <p class="subtitle">For the most wonderful older sister in the world</p>
+      <button onclick="goToStep(2)">Tap to Open</button>
+    </section>
+
+    <!-- Slide 2: Blow the Candles -->
+    <section class="card" id="step-2">
+      <h2>First... Make a Wish</h2>
+      <p class="subtitle">Close your eyes, make a wish, and tap each flame to blow it out!</p>
+      <div class="cake-wrap">
+        <div class="candles" id="candles">
+          <div class="candle" onclick="blowCandle(this)"><span class="flame">🔥</span></div>
+          <div class="candle" onclick="blowCandle(this)"><span class="flame">🔥</span></div>
+          <div class="candle" onclick="blowCandle(this)"><span class="flame">🔥</span></div>
+          <div class="candle" onclick="blowCandle(this)"><span class="flame">🔥</span></div>
+          <div class="candle" onclick="blowCandle(this)"><span class="flame">🔥</span></div>
+        </div>
+        <div class="cake-top"></div>
+        <div class="cake-mid"></div>
+        <div class="cake-base"></div>
+      </div>
+      <p id="wish-status" class="hint">5 candles left to blow out...</p>
+      <button id="after-wish-btn" class="hidden" onclick="goToStep(3)">Wish Made! Continue</button>
+    </section>
+
+    <!-- Slide 3: Cut the Cake -->
+    <section class="card" id="step-3">
+      <h2>Now, Cut the Cake</h2>
+      <p class="subtitle">Tap the cake to make the first cut!</p>
+      <div class="cut-cake-box" id="cut-cake-box" onclick="cutCake()">
+        <div class="cake-half left"></div>
+        <div class="cake-half right"></div>
+        <span class="knife" id="knife">🔪</span>
+      </div>
+      <p id="cut-status" class="hint">Tap the cake above to slice it</p>
+      <button id="after-cut-btn" class="hidden" onclick="goToStep(4)">Happy Birthday, Apa! Next</button>
+    </section>
+
+    <!-- Slide 4: Pop the Balloons -->
+    <section class="card" id="step-4">
+      <h2>Pop the Wishes</h2>
+      <p class="subtitle">Tap each balloon to reveal a special birthday wish</p>
+      <div class="balloon-row">
+        <button class="balloon" onclick="popBalloon(this, 'May your smile always shine as bright as it does today.')">🎈</button>
+        <button class="balloon" onclick="popBalloon(this, 'May every prayer in your heart be answered with peace and joy.')">🎈</button>
+        <button class="balloon" onclick="popBalloon(this, 'Wishing you endless health, success, and gentle days ahead.')">🎈</button>
+        <button class="balloon" onclick="popBalloon(this, 'Thank you for always being the best sister anyone could ask for.')">🎈</button>
+      </div>
+      <div id="balloon-msg" class="mini-msg">Tap a balloon to reveal a wish...</div>
+      <button onclick="goToStep(5)">View Our 24 Memories</button>
+    </section>
+
+    <!-- Slide 5: 24 Photos Gallery -->
+    <section class="card wide" id="step-5">
+      <h2>Us, in Tiny Moments</h2>
+      <p class="subtitle">24 favorite memories — tap any photo to view it full screen</p>
+      <div class="photo-grid" id="photo-grid">
+        <!-- JavaScript automatically adds photo1.jpeg to photo24.jpeg -->
+      </div>
+      <button onclick="goToStep(6)">Watch Special Videos</button>
+    </section>
+
+    <!-- Slide 6: 2 Videos -->
+    <section class="card wide" id="step-6">
+      <h2>Special Video Messages</h2>
+      <p class="subtitle">Press play to relive these moments</p>
+      <div class="video-grid">
+        <div class="video-card">
+          <video controls preload="metadata" poster="images/photo1.jpeg">
+            <source src="videos/video1.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <p>Memory Clip 1</p>
+        </div>
+        <div class="video-card">
+          <video controls preload="metadata" poster="images/photo2.jpeg">
+            <source src="videos/video2.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <p>Memory Clip 2</p>
+        </div>
+      </div>
+      <button onclick="goToStep(7)">One Last Surprise</button>
+    </section>
+
+    <!-- Slide 7: Scratch Card -->
+    <section class="card" id="step-7">
+      <h2>One Last Surprise</h2>
+      <p class="subtitle">Scratch the golden card below to reveal your hidden note!</p>
+      <div class="scratch-container">
+        <div class="scratch-secret">
+          Happy Birthday, Apa!<br>
+          <span>You are my biggest blessing and my forever safe place.</span>
+        </div>
+        <canvas id="scratch-canvas" width="300" height="150"></canvas>
+      </div>
+      <button onclick="goToStep(8)">Read My Letter</button>
+    </section>
+
+    <!-- Slide 8: Letter -->
+    <section class="card" id="step-8">
+      <h2>A Little Letter For You</h2>
+      <div class="letter-box">
+        <p>
+          Happy Birthday, Apa! You are so much more than just my older sister—you are my best friend, my quiet guide, and the strongest person I know.
+        </p>
+        <p>
+          Thank you for every piece of advice, every laugh we have shared, and every moment you stood by me without hesitation. May this new year bring you endless peace, good health, and everything your heart has been wishing for.
+        </p>
+        <p class="signature">— With all my love, your little sister</p>
+      </div>
+      <button onclick="goToStep(1)">Replay Surprise</button>
+    </section>
+  </main>
+
+  <!-- Photo Fullscreen Modal -->
+  <div id="lightbox" class="lightbox hidden" onclick="closeLightbox()">
+    <span class="close-btn">&times;</span>
+    <img id="lightbox-img" src="" alt="Full view">
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
